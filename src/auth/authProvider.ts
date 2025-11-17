@@ -28,11 +28,21 @@ export class AuthProvider {
       this.credential = new DeviceCodeCredential({
         tenantId,
         clientId,
-        userPromptCallback: (info) => {
+        userPromptCallback: (info: any) => {
           console.log('\n' + '='.repeat(60));
           console.log('AUTHENTICATION REQUIRED');
           console.log('='.repeat(60));
-          console.log(info.message);
+          // Debug: log the info object structure
+          console.log('Info object:', info);
+          console.log('Info keys:', Object.keys(info));
+          console.log('Info type:', typeof info);
+          console.log('Info constructor:', info?.constructor?.name);
+
+          // Try to access properties
+          console.log('deviceCode:', (info as any)?.deviceCode);
+          console.log('userCode:', (info as any)?.userCode);
+          console.log('verificationUri:', (info as any)?.verificationUri);
+          console.log('message:', (info as any)?.message);
           console.log('='.repeat(60) + '\n');
         },
       });
